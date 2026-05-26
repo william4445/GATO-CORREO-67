@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Jhanely</title>
+    <style>
+        /* Vinculación con tus archivos .otf */
+        @font-face {
+            font-family: 'HarmonyFont';
+            src: url('HARMONY Personal use.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'InterBlack';
+            src: url('Inter Black 900.otf') format('opentype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f2eb; /* Fondo color Hueso */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; 
+            padding: 20px;
+            position: relative;
+        }
+
+        /* --- CONTENEDOR DE FLORES ULTRA CAPA --- */
+        #contenedor-flores {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999; /* Por encima de todo durante la intro musical */
+            overflow: hidden;
+        }
+
+        /* Flores del MEGA ESTALLIDO EXPANSIVO */
+        .flor-estallido {
+            position: absolute;
+            width: 65px; 
+            height: auto;
+            pointer-events: none;
+            opacity: 0;
+            animation: expansionTotal 3.8s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes expansionTotal {
+            0% {
+                top: 50vh;
+                left: 50vw;
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            8% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                top: var(--y);
+                left: var(--x);
+                transform: translate(-50%, -50%) scale(1.5) rotate(var(--r));
+                opacity: 0;
+            }
+        }
+
+        /* Lluvia constante tradicional de fondo */
+        .flor-flotante {
+            position: absolute;
+            top: -60px;
+            width: 45px;
+            height: auto;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: caerYBalancear 7s linear forwards;
+        }
+
+        @keyframes caerYBalancear {
+            0% { top: -60px; transform: translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { top: 110vh; transform: translateX(80px) rotate(360deg) scale(1); opacity: 0; }
+        }
+
+        /* --- PANTALLA DE INICIO --- */
+        #pantalla-inicio {
+            position: fixed;
+            inset: 0;
+            background: #f5f2eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+            padding: 24px;
+        }
+
+        .flor-inicio {
+            position: absolute;
+            width: 80px;
+            height: auto;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.05));
+            animation: latidoFlor 4s ease-in-out infinite;
+            z-index: 101;
+        }
+
+        @keyframes latidoFlor {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .f1 { top: 5%; left: 5%; animation-delay: 0s; }
+        .f2 { top: 10%; right: 8%; animation-delay: 0.5s; width: 60px; }
+        .f3 { bottom: 10%; left: 8%; animation-delay: 1s; width: 70px; }
+        .f4 { bottom: 5%; right: 5%; animation-delay: 1.5s; }
+        .f5 { top: 40%; left: -20px; animation-delay: 2s; width: 50px; }
+        .f6 { top: 35%; right: -15px; animation-delay: 2.5s; width: 55px; }
+
+        .imagen-inicio {
+            width: 55vw;
+            max-width: 220px;
+            min-width: 150px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border: 4px solid #ffffff;
+            z-index: 102;
+        }
+
+        .nombre-bienvenida {
+            font-family: 'InterBlack', sans-serif;
+            color: #111111;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+            text-align: center;
+            z-index: 102;
+        }
+
+        /* --- ESCENARIO PRINCIPAL --- */
+        #escenario {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+            padding: 10px;
+        }
+
+        .bloque-texto {
+            font-family: 'HarmonyFont', 'Segoe UI', sans-serif;
+            font-size: 1.45rem; 
+            line-height: 1.8;
+            margin-bottom: 25px;
+            width: 100%;
+            text-align: center;
+            perspective: 1000px;
+        }
+
+        .palabra-animada {
+            opacity: 0;
+            display: inline-block;
+            transform: scale(0.7) translateY(15px);
+            filter: blur(4px);
+            animation: revelarPalabra 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            margin-right: 6px;
+        }
+
+        @keyframes revelarPalabra {
+            to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        /* COLORES */
+        .negro { color: #111111; }
+        .rojo { color: #e53e3e; font-family: 'InterBlack', sans-serif; font-weight: bold; font-size: 1.5rem; }
+        .rosado-pastel { color: #fbb6ce; font-family: 'InterBlack', sans-serif; font-weight: bold; font-size: 1.5rem; }
+
+        /* PREGUNTA FINAL */
+        .pregunta-final {
+            font-family: 'InterBlack', sans-serif;
+            color: #e53e3e;
+            font-size: 1.8rem;
+            font-weight: bold;
+            animation: revelarPregunta 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes revelarPregunta {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* GATO */
+        .imagen-gato {
+            width: 50vw;
+            max-width: 180px;
+            height: auto;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: 15px;
+        }
+
+        .imagen-gato.visible { opacity: 1; transform: scale(1); }
+
+        /* BOTÓN INTERACTIVO */
+        .btn-interactivo {
+            background: #e53e3e;
+            color: #ffffff; 
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            font-family: 'InterBlack', sans-serif;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(229, 62, 62, 0.3);
+            transition: all 0.3s ease;
+            z-index: 102;
+        }
+
+        .btn-interactivo:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(229, 62, 62, 0.4); }
+
+        @media (max-width: 380px) {
+            .nombre-bienvenida { font-size: 2.2rem; }
+            .bloque-texto { font-size: 1.25rem; }
+            .flor-inicio { width: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenedor-flores"></div>
+
+    <audio id="musica" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="pantalla-inicio">
+        <img src="flor1.png" class="flor-inicio f1">
+        <img src="flor2.png" class="flor-inicio f2">
+        <img src="flor3.png" class="flor-inicio f3">
+        <img src="flor4.png" class="flor-inicio f4">
+        <img src="flor5.png" class="flor-inicio f5">
+        <img src="flor6.png" class="flor-inicio f6">
+
+        <img src="fotoinicio.jpg" alt="Inicio" class="imagen-inicio">
+        <h1 class="nombre-bienvenida">Jhanely</h1>
+        <button class="btn-interactivo" id="btn-empezar">EMPEZAR ✨</button>
+    </div>
+
+    <div id="escenario">
+        <div class="bloque-texto" id="parrafo-dinamico"></div>
+        <img src="gato.png" alt="Gato" class="imagen-gato" id="img-gato">
+    </div>
+
+    <script>
+        // Secuencia completa de textos con tus hermosas adiciones y énfasis de color
+        const textosSecuencia = [
+            {
+                base: "Mi solesito 🌻☀️, mi reina hermosa, mi pastelito lindo…",
+                baseColor: "rosado-pastel",
+                cuerpo: "eres lo más bonito que tengo, contigo soy muy feliz y te amooo mushote 💖.",
+                cuerpoColor: "negro",
+                resaltado: "Quiero darte mi corazón de pollo 🐥",
+                resaltadoColor: "rojo",
+                final: "porque desde que llegaste haces mis días más bonitos sin siquiera intentarlo.",
+                finalColor: "negro"
+            },
+            {
+                base: "Las estrellas brillan, sí… pero no tanto como",
+                baseColor: "negro",
+                cuerpo: "tus ojitos lindos,",
+                cuerpoColor: "rosado-pastel",
+                resaltado: "porque tienen algo tan bonito que iluminan hasta mis días más grises.",
+                resaltadoColor: "negro",
+                final: "Tú eres perfecta,",
+                finalColor: "rojo",
+                finalExtra: "y yo solo soy un chico simpático que te adora muchísimo y que cada día encuentra más razones para quererte.",
+                finalExtraColor: "negro"
+            },
+            {
+                base: "Si el mundo se detuviera un segundo, me gustaría que fuera justo cuando estés sonriendo, porque siento que no habría momento más bonito que verte feliz. ¿Sabes algo?",
+                baseColor: "negro",
+                cuerpo: "El atardecer y tú se parecen más de lo que crees…",
+                cuerpoColor: "rosado-pastel",
+                resaltado: "ambos me alegran el día y tienen una belleza tan tranquila que me dejan pensando en lo afortunado que soy de coincidir contigo.",
+                resaltadoColor: "negro"
+            },
+            {
+                base: "Y una pregunta… ¿te gusta la geometría? Porque yo veo que eres perfecta desde todos los ángulos 📐💖.",
+                baseColor: "negro",
+                cuerpo: "A veces me pongo a pensar en todo lo bonito que has traído a mi vida y sinceramente no cambiaría nada de haberte conocido.",
+                cuerpoColor: "negro",
+                resaltado: "Eres como esa canción favorita que nunca me canso de escuchar",
+                resaltadoColor: "rosado-pastel",
+                final: "y como ese abrazo que uno nunca quiere soltar.",
+                finalColor: "negro"
+            },
+            {
+                base: "Quiero seguir sacándote sonrisas, cuidarte, hacerte feliz y recordarte siempre lo increíble y especial que eres para mí.",
+                baseColor: "negro",
+                cuerpo: "Porque desde que llegaste, todo se siente más bonito 🌷✨",
+                cuerpoColor: "rojo"
+            }
+        ];
+
+        const btnEmpezar = document.getElementById('btn-empezar');
+        const pantallaInicio = document.getElementById('pantalla-inicio');
+        const parrafoDinamico = document.getElementById('parrafo-dinamico');
+        const imgGato = document.getElementById('img-gato');
+        const contenedorFlores = document.getElementById('contenedor-flores');
+        const musica = document.getElementById('musica');
+
+        const VELOCIDAD_PALABRA = 160; 
+        const TIEMPO_LECTURA = 3400; // Un poquito más de tiempo para disfrutar cada lectura
+
+        btnEmpezar.addEventListener('click', () => {
+            musica.play().catch(err => console.log("Audio play"));
+            pantallaInicio.style.opacity = '0';
+            
+            superEstallidoTotal();
+
+            // Entrada al ritmo exacto de la percusión (3.8s)
+            setTimeout(() => {
+                pantallaInicio.style.display = 'none';
+                imgGato.classList.add('visible');
+                
+                contenedorFlores.style.zIndex = '1';
+                
+                iniciarLluviaFlores();
+                iniciarSecuenciaPalabras(0);
+            }, 3800); 
+        });
+
+        function superEstallidoTotal() {
+            const TOTAL_FLORES = 150; 
+            
+            for (let i = 0; i < TOTAL_FLORES; i++) {
+                setTimeout(() => {
+                    const flor = document.createElement('img');
+                    flor.src = `flor${Math.floor(Math.random() * 7) + 1}.png`;
+                    flor.className = 'flor-estallido';
+                    
+                    const destinoX = Math.random() * 100;
+                    const destinoY = Math.random() * 100;
+                    const rotacionF = Math.random() * 360;
+
+                    flor.style.setProperty('--x', `${destinoX}vw`);
+                    flor.style.setProperty('--y', `${destinoY}vh`);
+                    flor.style.setProperty('--r', `${rotacionF}deg`);
+                    
+                    const tam = Math.random() * 25 + 45; 
+                    flor.style.width = tam + 'px';
+                    
+                    flor.style.animationDelay = `${Math.random() * 300}ms`;
+
+                    contenedorFlores.appendChild(flor);
+
+                    setTimeout(() => { flor.remove(); }, 4000);
+                }, i * 4);
+            }
+        }
+
+        function crearFlorLluvia() {
+            const flor = document.createElement('img');
+            flor.src = `flor${Math.floor(Math.random() * 7) + 1}.png`;
+            flor.className = 'flor-flotante';
+            flor.style.left = Math.random() * 100 + 'vw';
+            const tam = Math.random() * 20 + 30; 
+            flor.style.width = tam + 'px';
+            const dur = Math.random() * 3 + 6; 
+            flor.style.animationDuration = dur + 's';
+            contenedorFlores.appendChild(flor);
+            setTimeout(() => { flor.remove(); }, dur * 1000);
+        }
+
+        function iniciarLluviaFlores() {
+            crearFlorLluvia();
+            setInterval(crearFlorLluvia, 480);
+        }
+
+        function animarBloquePalabras(texto, claseColor, retrasoInicial) {
+            if (!texto) return retrasoInicial;
+            const palabras = texto.trim().split(/\s+/);
+            let retrasoAcumulado = retrasoInicial;
+            palabras.forEach((palabra) => {
+                const span = document.createElement('span');
+                span.className = `palabra-animada ${claseColor}`;
+                span.textContent = palabra;
+                span.style.animationDelay = `${retrasoAcumulado}ms`;
+                parrafoDinamico.appendChild(span);
+                retrasoAcumulado += VELOCIDAD_PALABRA;
+            });
+            return retrasoAcumulado;
+        }
+
+        function iniciarSecuenciaPalabras(indiceParrafo) {
+            if (indiceParrafo >= textosSecuencia.length) {
+                parrafoDinamico.innerHTML = '';
+                const p = document.createElement('p');
+                p.className = 'pregunta-final';
+                p.textContent = '💖 ¿Aceptas mi corazón de pollo? 🐥💖';
+                parrafoDinamico.appendChild(p);
+                return;
+            }
+
+            parrafoDinamico.innerHTML = '';
+            const data = textosSecuencia[indiceParrafo];
+            let ret = 0;
+            ret = animarBloquePalabras(data.base, data.baseColor, ret);
+            ret = animarBloquePalabras(data.cuerpo, data.cuerpoColor, ret);
+            ret = animarBloquePalabras(data.resaltado, data.resaltadoColor, ret);
+            ret = animarBloquePalabras(data.final, data.finalColor, ret);
+            ret = animarBloquePalabras(data.finalExtra, data.finalExtraColor, ret);
+
+            setTimeout(() => {
+                parrafoDinamico.style.transition = 'opacity 0.6s ease';
+                parrafoDinamico.style.opacity = '0';
+                setTimeout(() => {
+                    parrafoDinamico.style.opacity = '1';
+                    iniciarSecuenciaPalabras(indiceParrafo + 1);
+                }, 600);
+            }, ret + TIEMPO_LECTURA);
+        }
+    </script>
+</body>
+</html>
